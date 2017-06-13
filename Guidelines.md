@@ -1,7 +1,7 @@
 # Metal-Soy Guidelines
 
 These are some patterns and guidelines (in no particular order) that we try to
-follow in the Faro project. The goal is to write `metal-soy` code that is as
+follow. The goal is to write `metal-soy` code that is as
 consistent and maintainable as possible.
 
 ## Importing Resources
@@ -9,14 +9,13 @@ consistent and maintainable as possible.
 To import components in our .js files split them in two blocks, first the components with absolute paths and after the components with relative paths, both blocks ordered alphabetically:
 
 ```js
-import 'osb-faro-site-components-soy/components/icon/Icon';
 import Component from 'metal-component';
 import core from 'metal';
 import Soy from 'metal-soy';
 import { debounce } from 'metal-debounce';
 import { on } from 'metal-dom';
 
-import templates from './TouchpointsInput.soy';
+import templates from './MyComponent.soy';
 ```
 
 ## Declaring Params
@@ -51,7 +50,6 @@ lines are run through a sorting routine.
 	{@param? _handleEditCard: any}
 	{@param? _handleHideCreateCard: any}
 	{@param? _handleShowCreateCard: any}
-	{@param? editContactsCardTemplate_: ?}
 	{@param? showCreateCardModal_: bool}
 ```
 
@@ -126,7 +124,7 @@ passing functions as props:
 
 It is often the case that a component will need to handle adding class given a
 variety of different conditions. Instead of trying to cram all of the logic onto
-a single line with many `{if}` checks or ternarys, use a `{let}` and space them out:
+a single line with many `{if}` checks or ternary statements, use a `{let}` and space them out:
 
 ```soy
 /* bad */
